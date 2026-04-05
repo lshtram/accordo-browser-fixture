@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Accordo Browser Tools Test Fixture</title>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; }
+    .section { margin: 2rem 0; padding: 1rem; border: 1px solid #ccc; }
+    button, input { margin: 0.5rem; padding: 0.5rem 1rem; }
+    .obstructed { position: relative; }
+    .overlay { position: absolute; inset: 0; background: transparent; }
+  </style>
+</head>
+<body>
+
+<h1>Accordo Browser Tools — Test Fixture</h1>
+
+<!-- GAP-C1 / GAP-F1: Disabled button -->
+<div class="section">
+  <h2>Disabled Button</h2>
+  <button id="btn-disabled" disabled>Disabled Button</button>
+</div>
+
+<!-- GAP-C1 / GAP-F1: Disabled input -->
+<div class="section">
+  <h2>Disabled Input</h2>
+  <input id="inp-disabled" type="text" disabled placeholder="Disabled input">
+</div>
+
+<!-- GAP-C1: Expanded button -->
+<div class="section">
+  <h2>Expanded / Collapsed Buttons</h2>
+  <button id="btn-expanded" aria-expanded="true">Expanded Button</button>
+  <button id="btn-collapsed" aria-expanded="false">Collapsed Button</button>
+</div>
+
+<!-- GAP-F1: Visible, unobstructed button -->
+<div class="section">
+  <h2>Visible Unobstructed Button</h2>
+  <button id="btn-visible">Visible Unobstructed Button</button>
+</div>
+
+<!-- GAP-F1: Obstructed button (covered by transparent overlay — should still report isObstructed:true) -->
+<div class="section">
+  <h2>Obstructed Button (covered)</h2>
+  <div style="position:relative; display:inline-block;">
+    <button id="btn-obstructed">Obstructed Button</button>
+    <div class="overlay" id="overlay"></div>
+  </div>
+</div>
+
+<!-- GAP-C1: Plain div (no attributes) -->
+<div class="section">
+  <h2>Plain Divs</h2>
+  <div id="plain-div">I am a plain div with no attributes</div>
+</div>
+
+<!-- GAP-F1: Text input for focus states -->
+<div class="section">
+  <h2>Focused Input</h2>
+  <input id="inp-focused" type="text" autofocus placeholder="Should have states: [focused]">
+</div>
+
+</body>
+</html>
